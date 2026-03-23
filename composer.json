@@ -1,5 +1,19 @@
 {
     "name": "batyo/php-cli-display-library",
+    "description": "PHP CLI表示ライブラリ（ANSIカラー、フォント、文字幅対応）",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "batyo"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    },
     "autoload": {
         "psr-4": {
             "CLI\\Display\\": "src/"
@@ -7,5 +21,9 @@
         "files": [
             "src/bootstrap.php"
         ]
-    }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable"
 }

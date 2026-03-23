@@ -1,6 +1,6 @@
 # PHP CLI Display Library
 
-日本語（マルチバイト文字）に特化したPHP用CLI表示ライブラリです。  
+マルチバイト文字に対応したPHP用CLI表示ライブラリです。  
 ANSIカラー、文字装飾、フォント切り替え、エンコード自動判別とUTF-8統一対応を備えています。
 
 ---
@@ -12,22 +12,6 @@ ANSIカラー、文字装飾、フォント切り替え、エンコード自動�
 - **ANSIカラー・装飾**：前景色・背景色・太字・下線に対応
 - **フォント切り替え**：`FontDriverInterface`で拡張可能（FIGlet等）
 - **シンプルな単一ファイル構成**：Composerオートロードもサポート
-
----
-
-## インストール
-
-ComposerでPSR-4オートロードに対応しています。
-
-```json
-{
-  "autoload": {
-    "psr-4": {
-      "CLI\\Display\\": "src/"
-    }
-  }
-}
-```
 
 ---
 
@@ -85,11 +69,21 @@ $width = EncodingHelper::getDisplayWidth($utf8);
 
 ```php
 class MyFontDriver implements CLI\Display\FontDriverInterface {
-  public function render(string $text, string $fontName): ?string {
-    return "*** $text ***";
-  }
-}
+
+## インストール
+
+Composer での簡単なインストール例:
+
+```bash
+composer require batyo/php-cli-display-library
 ```
+
+---
+
+## 注意事項
+
+- `ExternalFigletFontDriver` を利用してヘッダを FIGlet フォントで表示するには、システムに `figlet` コマンドがインストールされている必要があります。利用できない場合は自動でフォールバック表示になります。
+- Windows の一部の端末では ANSI エスケープシーケンスが有効になっていないため色や装飾が表示されないことがあります。Windows Terminal や最新の PowerShell を使用するか、端末で ANSI を有効化してください。
 
 ---
 
